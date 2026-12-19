@@ -1,0 +1,8 @@
+# Recipients for encrypted sops files in secrets/.
+# Each secret opens with Cortex's TPM-sealed host age key, or Purush's offline recovery key (Apple Passwords).
+keys:
+  - &cortex age179rz8p2fdqsyxu4l8jls7vnmcjdvqumn7rgcxex7pkk8afpema8q40nrym
+  - &recovery age1t7hhld52gc2lg0m4j7h54sgfzkxg2pjnwe4an2f7pa9pg0umsg5q58u9v3
+creation_rules:
+  - path_regex: ^secrets/[a-z0-9-]+\.sops\.yaml$
+    key_groups: [{ age: [*cortex, *recovery] }]
