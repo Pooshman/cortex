@@ -20,7 +20,7 @@ let
   ];
   backupScript = pkgs.writeShellApplication {
     name = "homebase-backup";
-    runtimeInputs = [ pkgs.coreutils ];
+    runtimeInputs = [ pkgs.bash pkgs.coreutils pkgs.findutils ];
     text = ''
       set -euo pipefail
       export HUB_DATA_DIR="${dataDir}"
