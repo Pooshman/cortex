@@ -64,6 +64,12 @@ in {
   services.nginx = lib.mkIf declared {
     enable = true;
     recommendedTlsSettings = true;
+    recommendedGzipSettings = true;
+    recommendedOptimisation = true;
+    upstreams."homebase" = {
+      servers."127.0.0.1:8765" = { };
+      extraConfig = "keepalive 16;";
+    };
     virtualHosts.${domain} = {
       useACMEHost = domain;
       onlySSL = true;
@@ -78,11 +84,12 @@ in {
         '';
       };
       locations."/" = {
-        proxyPass = "http://127.0.0.1:8765";
+        proxyPass = "http://homebase";
         recommendedProxySettings = true;
         extraConfig = ''
-          proxy_read_timeout 3h;
-          proxy_buffering off;
+          proxy_http_version 1.1;
+          proxy_set_header Connection "";
+          proxy_read_timeout 60s;
         '';
       };
     };
