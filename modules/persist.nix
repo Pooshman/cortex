@@ -116,6 +116,8 @@ in {
         (dir "/home" "0755")
       ] ++ lib.optionals (config.users.users ? homebase && config.users.groups ? homebase) [
         { directory = "/var/lib/homebase"; mode = "0750"; user = "homebase"; group = "homebase"; inInitrd = false; }
+      ] ++ lib.optionals (config.users.users ? whatsapp && config.users.groups ? whatsapp) [
+        { directory = "/var/lib/whatsapp"; mode = "0750"; user = "whatsapp"; group = "whatsapp"; inInitrd = false; }
       ];
       files = [
         (link "/etc/machine-id")

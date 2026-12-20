@@ -19,6 +19,7 @@ in {
     ./secrets.nix
     ./dns.nix
     ./homebase.nix
+    ./whatsapp.nix
     ./backup.nix
     ./work.nix
   ];
