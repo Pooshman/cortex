@@ -25,13 +25,13 @@ let
   };
   whatsappAuth = pkgs.writeShellApplication {
     name = "whatsapp-auth";
-    runtimeInputs = [ wacli pkgs.sudo pkgs.systemd ];
+    runtimeInputs = [ wacli pkgs.systemd ];
     text = ''
       set -euo pipefail
       echo "Linking WhatsApp companion device into ${storeDir}..."
       echo "Open WhatsApp on your phone -> Settings -> Linked Devices -> Link a Device and scan the QR code below."
-      sudo -u whatsapp ${wacli}/bin/wacli --store "${storeDir}" auth
-      sudo systemctl start whatsapp-sync.service
+      /run/wrappers/bin/sudo -u whatsapp ${wacli}/bin/wacli --store "${storeDir}" auth
+      /run/wrappers/bin/sudo systemctl start whatsapp-sync.service
       systemctl is-active whatsapp-sync.service whatsapp-mcp.service
     '';
   };
