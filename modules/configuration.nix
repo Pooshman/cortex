@@ -19,6 +19,8 @@ in {
     ./secrets.nix
     ./dns.nix
     ./homebase.nix
+    ./backup.nix
+    ./work.nix
   ];
 
   system.stateVersion = "26.05";
@@ -117,10 +119,11 @@ in {
   };
 
   # Nix daemon & automatic weekly GC.
+  # Keep trusted-users strictly root-only so pooshman's sudo Touch ID boundary stays real.
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
-    allowed-users = [ "root" "pooshman" ];
-    trusted-users = [ "root" "pooshman" ];
+    allowed-users = [ "root" "pooshman" "work" ];
+    trusted-users = [ "root" ];
     auto-optimise-store = true;
   };
   nix.gc = {
