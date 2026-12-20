@@ -143,6 +143,12 @@ def _run_wacli(args: list[str]) -> dict[str, Any]:
         return {"raw": out}
 
 
+def _is_err(res: dict[str, Any]) -> bool:
+    if res.get("success") is False:
+        return True
+    return bool(res.get("error"))
+
+
 def _call_tool(name: str, args: dict[str, Any]) -> tuple[dict[str, Any], bool]:
     if name == "list_chats":
         cmd = ["chats", "list", "--limit", str(_clamp(args.get("limit"), 20, 1, 100))]
@@ -151,7 +157,7 @@ def _call_tool(name: str, args: dict[str, Any]) -> tuple[dict[str, Any], bool]:
         if args.get("unread_only"):
             cmd.append("--unread")
         res = _run_wacli(cmd)
-        return res, "error" in res
+        return res, _is_err(res)
 
     if name == "search_messages":
         q = str(args.get("query") or "").strip()
@@ -165,7 +171,7 @@ def _call_tool(name: str, args: dict[str, Any]) -> tuple[dict[str, Any], bool]:
         if before := str(args.get("before") or "").strip():
             cmd += ["--before", before]
         res = _run_wacli(cmd)
-        return res, "error" in res
+        return res, _is_err(res)
 
     if name == "list_messages":
         cmd = ["messages", "list", "--limit", str(_clamp(args.get("limit"), 25, 1, 100))]
@@ -176,7 +182,7 @@ def _call_tool(name: str, args: dict[str, Any]) -> tuple[dict[str, Any], bool]:
         if before := str(args.get("before") or "").strip():
             cmd += ["--before", before]
         res = _run_wacli(cmd)
-        return res, "error" in res
+        return res, _is_err(res)
 
     if name == "get_message_context":
         chat = str(args.get("chat") or "").strip()
@@ -189,7 +195,7 @@ def _call_tool(name: str, args: dict[str, Any]) -> tuple[dict[str, Any], bool]:
             "--after", str(_clamp(args.get("after"), 5, 0, 30)),
         ]
         res = _run_wacli(cmd)
-        return res, "error" in res
+        return res, _is_err(res)
 
     if name == "search_contacts":
         q = str(args.get("query") or "").strip()
@@ -197,11 +203,11 @@ def _call_tool(name: str, args: dict[str, Any]) -> tuple[dict[str, Any], bool]:
             return {"error": "query is required"}, True
         cmd = ["contacts", "search", q, "--limit", str(_clamp(args.get("limit"), 25, 1, 100))]
         res = _run_wacli(cmd)
-        return res, "error" in res
+        return res, _is_err(res)
 
     if name == "whatsapp_status":
         res = _run_wacli(["doctor"])
-        return res, "error" in res
+        return res, _is_err(res)
 
     return {"error": f"Unknown tool: {name}"}, True
 
